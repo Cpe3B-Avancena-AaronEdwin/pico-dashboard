@@ -4,7 +4,7 @@ import { onValue, ref } from "firebase/database";
 
 function App() {
   const [distance, setDistance] = useState("--");
-  const [time, setTime] = useState("");
+  const [time, setTime] = useState("--");
 
   useEffect(() => {
     const sensorRef = ref(db, "sensor");
@@ -24,29 +24,45 @@ function App() {
   return (
     <div
       style={{
-        fontFamily: "Arial",
+        fontFamily: "Arial, sans-serif",
         padding: "40px",
         background: "#f3f4f6",
         minHeight: "100vh",
+        color: "black",
       }}
     >
-      <h1>Pico W Ultrasonic Dashboard</h1>
+      <h1 style={{ color: "black" }}>
+        Pico W Ultrasonic Dashboard
+      </h1>
 
       <div
         style={{
-          marginTop: 30,
-          padding: 30,
-          width: 300,
+          marginTop: "30px",
+          padding: "30px",
+          width: "300px",
           background: "white",
-          borderRadius: 10,
-          boxShadow: "0 2px 10px rgba(0,0,0,.1)",
+          borderRadius: "12px",
+          boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+          color: "black",
         }}
       >
-        <h2>Distance</h2>
+        <h2 style={{ color: "black" }}>
+          Distance
+        </h2>
 
-        <h1>{distance} cm</h1>
+        <h1
+          style={{
+            color: "black",
+            fontSize: "48px",
+            margin: "10px 0",
+          }}
+        >
+          {distance} cm
+        </h1>
 
-        <p>Updated: {time}</p>
+        <p style={{ color: "black" }}>
+          Updated: {time}
+        </p>
       </div>
     </div>
   );
